@@ -1,14 +1,8 @@
 import { NextResponse } from "next/server";
 
-export async function POST(req: Request) {
-  const backendUrl = process.env.BACKEND_URL;
-  if (!backendUrl) {
-    return NextResponse.json(
-      { error: "BACKEND_URL is not set" },
-      { status: 500 }
-    );
-  }
+const BACKEND_URL = "https://arsalan-joiya-amdet-moleculesafetyscreener.hf.space";
 
+export async function POST(req: Request) {
   let body: unknown;
   try {
     body = await req.json();
@@ -26,7 +20,7 @@ export async function POST(req: Request) {
     headers["Authorization"] = authHeader;
   }
 
-  const upstream = await fetch(`${backendUrl.replace(/\/$/, "")}/predict`, {
+  const upstream = await fetch(`${BACKEND_URL.replace(/\/$/, "")}/predict`, {
     method: "POST",
     headers,
     body: JSON.stringify(body),
